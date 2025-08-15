@@ -46,7 +46,11 @@ class GitLink(actionEvent: AnActionEvent) {
         }
     val branchLink: String
         get() {
-            return "https://$repositoryPath/blob/${repo?.currentBranch}$relativePath$linePath"
+            val branch = repo
+                ?.currentBranch
+                ?.name
+                ?.removePrefix("refs/heads/")
+            return "https://$repositoryPath/blob/master"
         }
 
     val source:String
