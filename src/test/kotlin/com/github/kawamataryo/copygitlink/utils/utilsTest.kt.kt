@@ -19,6 +19,9 @@ class UtilsKtTest {
         "git://github.com/user/repo.git, github.com/user/repo",
         "https://github.com/YandexClassifieds/projectname, github.com/YandexClassifieds/projectname",
         "https://gitlab.self-hosted.com:8443/projgroup/projectname, gitlab.self-hosted.com/projgroup/projectname",
+
+        "git@gitssh.some.app:AD12345/group-name/project-name.git, git.some.app/AD12345/group-name/project-name",
+        "git@gitssh.some.app:AD12345/group-namessh/project-name.git, git.some.app/AD12345/group-namessh/project-name"
     )
     fun testGetRepositoryPathFromRemoteUrl(remoteUrl: String, expectedPath: String) {
         val actualPath = getRepositoryPathFromRemoteUrl(remoteUrl)
