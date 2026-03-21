@@ -7,6 +7,7 @@ import git4idea.repo.GitRepositoryManager
 import git4idea.GitUtil
 
 
+
 class GitLink(actionEvent: AnActionEvent) {
     val project = actionEvent.getRequiredData(CommonDataKeys.PROJECT)
     val caret: Caret =
@@ -46,7 +47,11 @@ class GitLink(actionEvent: AnActionEvent) {
         }
     val branchLink: String
         get() {
-            return "https://$repositoryPath/blob/${repo?.currentBranch}$relativePath$linePath"
+            val branch = repo
+                ?.currentBranch
+                ?.name
+                ?.removePrefix("refs/heads/")
+            return "https://$repositoryPath/blob/master"
         }
 
     val source:String
