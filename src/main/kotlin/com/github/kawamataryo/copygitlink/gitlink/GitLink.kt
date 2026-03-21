@@ -7,6 +7,7 @@ import git4idea.repo.GitRepositoryManager
 import git4idea.GitUtil
 
 
+
 class GitLink(actionEvent: AnActionEvent) {
     val project = actionEvent.getRequiredData(CommonDataKeys.PROJECT)
     val caret: Caret =
